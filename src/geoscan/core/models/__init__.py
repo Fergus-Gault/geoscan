@@ -1,4 +1,4 @@
 from .geometry import GeoBox, GeoLocation, GeoPoly
-from .provider import ProviderResponse
+from .provider import ProviderResponse, RequestParams
 
-__all__ = [GeoLocation, GeoBox, GeoPoly, ProviderResponse]
+__all__ = [GeoLocation, GeoBox, GeoPoly, ProviderResponse, RequestParams]
