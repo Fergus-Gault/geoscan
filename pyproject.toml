@@ -25,6 +25,9 @@ dependencies = [
     "rich>=13.9",
     "shapely>=2.0",
     "pyproj>=3.6",
+    "requests>=2.34.2",
+    "regex>=2026.12.10",
+    "tqdm>=4.70.2",
 ]
 
 [project.optional-dependencies]

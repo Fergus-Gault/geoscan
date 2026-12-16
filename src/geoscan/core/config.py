@@ -25,3 +25,9 @@ class Settings(BaseSettings):
 
     # Logging
     log_level: str = "INFO"
+
+    # Geometry
+    subregions: int = 5000
+
+    # Network
+    request_timeout: int = 3
