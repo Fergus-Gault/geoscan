@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 class Region:
-    def __init__(self, settings: Settings = None, bounds: GeoBox = None, num_subregions: Optional[int] = None) -> None:
+    def __init__(self, settings: Settings = None, bounds: GeoBox = None, num_subregions: Optional[int] = None, dense_scan: bool = False, dense_scan_multiplier: float | int = 1.0) -> None:
         '''
         The region class takes the bounds that have been calculated from the input
         and generates subregions used for collecting data.
@@ -22,6 +22,15 @@ class Region:
         self.num_subregions = settings.subregions if num_subregions is None else num_subregions
         if type(self.num_subregions) != int or self.num_subregions <= 0:
             raise ValueError('Subregions must be an integer greater than 1.')
+
+        if type(dense_scan) != bool:
+            raise ValueError('Dense scan option must be True or False.')
+        if type(dense_scan_multiplier) not in (float, int) or dense_scan_multiplier <= 0:
+            raise ValueError('Dense scan multiplier cannot be less than zero')
+
+        # Increase the number of subregions if using dense scanning.
+        if dense_scan:
+            self.num_subregions *= dense_scan_multiplier
 
         self.subregions: List[GeoBox] = self._generate_subregions()
 
