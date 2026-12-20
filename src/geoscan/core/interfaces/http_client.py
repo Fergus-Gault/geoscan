@@ -1,20 +1,21 @@
 from geoscan.core.config import Settings
+from geoscan.core.utils import is_valid_url
 
 import requests
 from requests.adapters import HTTPAdapter
 from typing import Dict, Any
 import logging
-import regex
 
 logger = logging.getLogger(__name__)
 
 
 class HTTPClient:
     def __init__(self, settings: Settings = None, base_url: str = None, headers: Dict = {}) -> None:
-        self.settings = settings
+        self.settings = settings if settings is not None else Settings()
         self.base_url = base_url
-        if type(base_url) != str or not regex.match('[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)'):
-            raise ValueError('Base url must be a valid URL string')
+        if not is_valid_url(base_url):
+            raise ValueError(
+                'Base URL must be an HTTPS URL with a domain name')
         self.headers = headers
 
         self.session = self._create_session()
