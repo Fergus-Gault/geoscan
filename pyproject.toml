@@ -26,8 +26,9 @@ dependencies = [
     "shapely>=2.0",
     "pyproj>=3.6",
     "requests>=2.34.2",
-    "regex>=2026.12.10",
     "tqdm>=4.70.2",
+    "osmnx>=2.2.0",
+    "sqlalchemy>=2.1.10",
 ]
 
 [project.optional-dependencies]
@@ -55,7 +56,7 @@ all = [
 ]
 
 [project.scripts]
-geoscan = "geoscan.cli.main:app"
+geoscan = "geoscan.cli.app:app"
 
 [dependency-groups]
 dev = [

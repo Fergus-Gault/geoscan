@@ -11,21 +11,22 @@ class GeoLocation:
         return f'{self.latitude}, {self.longitude}'
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class GeoBox:
-    top_left: GeoLocation
-    bottom_right: GeoLocation
+    '''Geographic bounds in decimal degrees (WGS84).'''
+
+    west: float
+    south: float
+    east: float
+    north: float
 
     @property
-    def width(self):
-        return self.bottom_right.longitude - self.top_left.longitude
+    def width(self) -> float:
+        return self.east - self.west
 
     @property
-    def height(self):
-        return self.top_left.latitude - self.bottom_right.latitude
-
-    def __str__(self):
-        return f'{self.top_left}, {self.bottom_right}'
+    def height(self) -> float:
+        return self.north - self.south
 
 
 @dataclass(frozen=True)

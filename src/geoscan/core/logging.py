@@ -2,14 +2,14 @@ import logging
 import sys
 
 
-def setup_logging(level: int = logging.INFO, log_file: str | None = None) -> None:
-    logger = logging.getLogger("geoscan")
+def setup_logging(level: int | str = logging.INFO, log_file: str | None = None) -> None:
+    logger = logging.getLogger('geoscan')
     logger.setLevel(level)
     logger.handlers.clear()
 
     formatter = logging.Formatter(
-        fmt="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
-        datefmt="%Y-%m-%d %H:%M:%S",
+        fmt='%(asctime)s | %(levelname)-8s | %(name)s | %(message)s',
+        datefmt='%Y-%m-%d %H:%M:%S',
     )
 
     console_handler = logging.StreamHandler(sys.stderr)
