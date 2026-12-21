@@ -1,6 +1,6 @@
 import pytest
 
-from geoscan.core.interfaces.http_client import HTTPClient
+from geoscan.core.http_client import HTTPClient
 
 
 @pytest.mark.parametrize('base_url', [

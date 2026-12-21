@@ -1,5 +1,5 @@
 from geoscan.core.interfaces.imagery_provider import Provider
-from geoscan.core.interfaces.http_client import HTTPClient
+from geoscan.core.http_client import HTTPClient
 from geoscan.core.rate_limiter import RateLimiter
 from geoscan.core.config import Settings
 from geoscan.core.models import GeoBox, RequestParams, ProviderResponse

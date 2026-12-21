@@ -1,8 +1,8 @@
 from geoscan.core.interfaces.database_provider import DatabaseProvider
 from geoscan.core.utils import is_valid_url
-from geoscan.core.models.orm_models import Base, RegionRecord, Image
 from geoscan.core.models import ProviderResponse
 from geoscan.core.scan_region import ScanRegion
+from geoscan.database.orm_models import Base, Image, RegionRecord
 
 import sqlalchemy as sqa
 from sqlalchemy.orm import Session, sessionmaker
@@ -42,8 +42,21 @@ class SQLAlchemyProvider(DatabaseProvider):
         ...
 
     def save_scan(self, region: ScanRegion, results: List[ProviderResponse]) -> None:
-        region_record = region.to_sqlalchemy()
-        region_record.images = [result.to_sqlalchemy() for result in results]
+        region_record = RegionRecord(
+            city=region.city,
+            dense_scan=region.dense_scan,
+            images=[
+                Image(
+                    id_at_source=result.id_at_source,
+                    lat=result.location.latitude,
+                    lng=result.location.longitude,
+                    source_captured_at=result.captured_at_utc,
+                    url=result.url or None,
+                    source=result.source,
+                )
+                for result in results
+            ],
+        )
 
         try:
             self.session.add(region_record)

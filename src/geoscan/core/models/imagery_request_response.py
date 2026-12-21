@@ -1,8 +1,7 @@
 from geoscan.core.models import GeoBox, GeoLocation
-from geoscan.core.models.orm_models import Image
 from dataclasses import dataclass
 
-from typing import Optional, Any, Type
+from typing import Optional, Any
 
 from datetime import UTC, datetime
 
@@ -51,30 +50,11 @@ class ProviderResponse:
             next_cursor=next_cursor
         )
 
-    def to_query(self, database_t: Type) -> Any:
-        from geoscan.database import SQLAlchemyProvider
-
-        databases = {SQLAlchemyProvider: self.to_sqlalchemy()}
-        if database_t not in databases.keys():
-            raise TypeError('Invalid database type from response.')
-        conversion = databases.get(database_t)
-        return conversion()
-
-    def to_sqlalchemy(self) -> Image:
+    @property
+    def captured_at_utc(self) -> datetime | None:
         if isinstance(self.captured_at, int):
-            captured_at = datetime.fromtimestamp(
-                self.captured_at / 1000, tz=UTC)
-        else:
-            captured_at = _parse_capture_time(self.captured_at or None)
-
-        return Image(
-            id_at_source=self.id_at_source,
-            lat=self.location.latitude,
-            lng=self.location.longitude,
-            source_captured_at=captured_at,
-            url=self.url or None,
-            source=self.source,
-        )
+            return datetime.fromtimestamp(self.captured_at / 1000, tz=UTC)
+        return _parse_capture_time(self.captured_at or None)
 
 
 @dataclass

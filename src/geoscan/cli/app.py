@@ -1,11 +1,10 @@
-from geoscan.core.interfaces.imagery_provider import Provider
 from geoscan.providers import MapillaryProvider
 from geoscan.core.config import Settings
-from geoscan.core.interfaces.http_client import HTTPClient
+from geoscan.core.http_client import HTTPClient
 from geoscan.core.logging import setup_logging
-from geoscan.collection.collect import Collector
+from geoscan.collection import Collector
 from geoscan.core.rate_limiter import RateLimiter
-from geoscan.database.sqlalchemy import SQLAlchemyProvider
+from geoscan.database import SQLAlchemyProvider
 
 from pathlib import Path
 from typing import Annotated

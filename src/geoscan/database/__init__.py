@@ -1,3 +1,3 @@
 from .sqlalchemy import SQLAlchemyProvider
 
-__all__ = [SQLAlchemyProvider]
+__all__ = ['SQLAlchemyProvider']

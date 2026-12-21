@@ -1,6 +1,5 @@
 from itertools import pairwise
 
-from geoscan.core.models.orm_models import RegionRecord
 from geoscan.core.models import GeoBox
 from geoscan.core.config import Settings
 from geoscan.core.maths import find_best_subregions
@@ -76,9 +75,3 @@ class ScanRegion:
         logger.info(f'Successfully generated {len(subregions)} subregions.')
 
         return subregions
-
-    def to_sqlalchemy(self) -> RegionRecord:
-        return RegionRecord(
-            city=self.city,
-            dense_scan=self.dense_scan
-        )

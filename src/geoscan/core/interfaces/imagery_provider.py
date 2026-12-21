@@ -8,7 +8,7 @@ from geoscan.core.config import Settings
 from geoscan.core.rate_limiter import RateLimiter
 from geoscan.core.models import GeoBox, ProviderResponse, RequestParams
 from geoscan.core.scan_region import ScanRegion
-from geoscan.core.interfaces.http_client import HTTPClient
+from geoscan.core.http_client import HTTPClient
 
 logger = logging.getLogger(__name__)
 

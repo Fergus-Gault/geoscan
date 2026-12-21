@@ -4,9 +4,6 @@ from geoscan.core.utils import is_valid_url
 import requests
 from requests.adapters import HTTPAdapter
 from typing import Dict, Any
-import logging
-
-logger = logging.getLogger(__name__)
 
 
 class HTTPClient:
